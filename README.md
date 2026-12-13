@@ -3,11 +3,32 @@
 [![CI](https://github.com/QRavate/zapier/actions/workflows/ci.yml/badge.svg)](https://github.com/QRavate/zapier/actions/workflows/ci.yml)
 [![Contract test](https://github.com/QRavate/zapier/actions/workflows/contract.yml/badge.svg)](https://github.com/QRavate/zapier/actions/workflows/contract.yml)
 
-The [Zapier](https://zapier.com) integration of [QRavate](https://www.qravate.com/en/integrations/zapier): GS1 QR codes for products with a barcode, their digital product passport and other GS1 links, and wine e-labels. Keep them in sync with your shop, your spreadsheet or your PIM without copying anything by hand.
+The [Zapier](https://zapier.com) integration of [QRavate](https://www.qravate.com/en/integrations/zapier): dynamic QR codes, GS1 QR codes for products with a barcode with their digital product passport and other GS1 links, and wine e-labels. The same operations as the [n8n node](https://github.com/QRavate/n8n-nodes-qravate) and the [Make app](https://github.com/QRavate/make).
 
 Built on the [Zapier Platform CLI](https://github.com/zapier/zapier-platform) and the [QRavate integrations API](https://www.qravate.com/en/docs).
 
 ## What you can do
+
+### QR codes (Pro and Max plans)
+
+| Trigger | When it fires |
+|---|---|
+| New QR Code | A QR code is created in your workspace |
+| QR Code Destination Changed | The destination of a QR code is changed |
+| QR Code Paused or Resumed | A QR code is paused or resumed |
+| Scan Threshold Reached | A QR code reaches the number of scans you set (once per QR code) |
+
+These triggers are instant: they use QRavate webhooks, registered when the Zap is turned on and removed when it is turned off.
+
+| Action or search | What it does |
+|---|---|
+| Create QR Code | Creates a dynamic QR code with a name and a destination URL |
+| Update QR Code | Changes the destination or the name. The printed QR code stays the same. |
+| Pause or Resume QR Code | Scanners see a neutral page while the QR code is paused |
+| Find QR Code | Finds a QR code by text in its name or destination (with Find or Create) |
+| Get QR Code Stats | Scans over a period: total, unique visitors, per day |
+
+### GS1 products and wine e-labels (every plan, Free included)
 
 **Triggers**
 
@@ -34,11 +55,11 @@ Built on the [Zapier Platform CLI](https://github.com/zapier/zapier-platform) an
 | Find GS1 Product | Finds a product by its GTIN, with its QR code as PNG and SVG (with Find or Create) |
 | Find Wine E-label | Finds an e-label by internal code, GTIN or name (with Find or Create) |
 
-Triggers poll QRavate every few minutes.
+These triggers poll QRavate every few minutes.
 
 ## Connecting your account
 
-Connect QRavate in Zapier and approve the access in QRavate: you choose the workspace, and Zapier only gets the Products space (catalogue, GS1 links, e-labels), never your other QR codes or statistics. It works from the **Free** plan; your plan's limits apply ([pricing](https://www.qravate.com/en/pricing)). You can remove the access at any time from **Integrations** in your QRavate account.
+Connect QRavate in Zapier and approve the access in QRavate: you choose the workspace. Zapier gets your QR codes (with a plan that includes the API) and the Products space (catalogue, GS1 links, e-labels, from the **Free** plan), never your settings, billing or team. Your plan's limits apply ([pricing](https://www.qravate.com/en/pricing)). You can remove the access at any time from **Integrations** in your QRavate account.
 
 ## Development
 

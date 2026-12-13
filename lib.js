@@ -3,6 +3,8 @@
 /** QRavate site; the integrations API lives under it. Override for tests against a local or preprod instance. */
 const SITE_URL = (process.env.QRAVATE_SITE_URL || 'https://www.qravate.com').replace(/\/$/, '');
 const API_URL = `${SITE_URL}/api/integrations/v1`;
+/** REST API for QR codes (Pro and Max plans), same OAuth token. */
+const QR_API_URL = `${SITE_URL}/api/v1`;
 
 /** Links to the QRavate site, shown in field help and descriptions. */
 const LINKS = {
@@ -187,4 +189,38 @@ function elabelBody(input) {
 	return body;
 }
 
-module.exports = { SITE_URL, API_URL, LINKS, data, LINK_TYPES, WINE_CATEGORIES, sampleProduct, productOutputFields, sampleElabel, elabelOutputFields, elabelField, elabelInputFields, elabelBody };
+/** Dropdown of the workspace's QR codes, used by every action that takes a QR code. */
+const qrCodeField = (extra = {}) => ({
+	key: 'id',
+	label: 'QR Code',
+	required: true,
+	dynamic: 'qr_code_list.id.name',
+	helpText: 'Pick a QR code, or map its ID from a previous step.',
+	...extra,
+});
+
+const sampleQr = {
+	id: 'qr_7f3a2c1b9d',
+	code: 'AB23CD',
+	name: 'Shop window poster',
+	type: 'url',
+	destination: 'https://example.com/spring-menu',
+	state: 'active',
+	short_url: 'HTTPS://QRAVATE.PAGE/AB23CD',
+	folder_id: null,
+	created_at: '2026-11-18T09:30:00.000Z',
+	updated_at: '2026-11-18T09:30:00.000Z',
+};
+
+const qrOutputFields = [
+	{ key: 'id', label: 'ID' },
+	{ key: 'code', label: 'Code' },
+	{ key: 'name', label: 'Name' },
+	{ key: 'destination', label: 'Destination' },
+	{ key: 'state', label: 'State' },
+	{ key: 'short_url', label: 'Short URL (encoded in the QR code)' },
+	{ key: 'created_at', label: 'Created At', type: 'datetime' },
+	{ key: 'updated_at', label: 'Updated At', type: 'datetime' },
+];
+
+module.exports = { SITE_URL, API_URL, QR_API_URL, qrCodeField, sampleQr, qrOutputFields, LINKS, data, LINK_TYPES, WINE_CATEGORIES, sampleProduct, productOutputFields, sampleElabel, elabelOutputFields, elabelField, elabelInputFields, elabelBody };
