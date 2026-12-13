@@ -1,10 +1,10 @@
 {
 	"name": "qravate-zapier",
-	"version": "0.1.0",
-	"description": "Zapier integration for QRavate dynamic QR codes.",
+	"version": "0.2.0",
+	"description": "Zapier integration for QRavate: GS1 products, digital product passport links and wine e-labels.",
 	"private": true,
 	"license": "MIT",
-	"homepage": "https://github.com/QRavate/zapier#readme",
+	"homepage": "https://www.qravate.com/en/integrations/zapier",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/QRavate/zapier.git"
