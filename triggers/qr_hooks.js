@@ -1,6 +1,6 @@
 'use strict';
 
-const { API_URL, data, sampleQr, qrOutputFields } = require('../lib');
+const { QR_API_URL, LINKS, data, sampleQr, qrOutputFields } = require('../lib');
 
 /**
  * REST hook trigger on a QRavate webhook event. QRavate posts { event, created_at, data };
@@ -9,21 +9,21 @@ const { API_URL, data, sampleQr, qrOutputFields } = require('../lib');
 const hookTrigger = ({ key, noun, label, description, event, toItem, inputFields = [], sample, listFromQr }) => ({
 	key,
 	noun,
-	display: { label, description },
+	display: { label, description: `${description} Essential, Pro and Max plans ([pricing](${LINKS.pricing})).` },
 	operation: {
 		type: 'hook',
 		inputFields,
 		performSubscribe: async (z, bundle) => {
 			const body = { url: bundle.targetUrl, events: [event], source: 'zapier' };
 			if (bundle.inputData.scan_threshold) body.scan_threshold = bundle.inputData.scan_threshold;
-			return data(await z.request({ url: `${API_URL}/webhooks`, method: 'POST', body }));
+			return data(await z.request({ url: `${QR_API_URL}/webhooks`, method: 'POST', body }));
 		},
 		performUnsubscribe: async (z, bundle) =>
-			data(await z.request({ url: `${API_URL}/webhooks/${encodeURIComponent(bundle.subscribeData.id)}`, method: 'DELETE' })),
+			data(await z.request({ url: `${QR_API_URL}/webhooks/${encodeURIComponent(bundle.subscribeData.id)}`, method: 'DELETE' })),
 		perform: (z, bundle) => (bundle.cleanedRequest?.event === event ? [toItem(bundle.cleanedRequest.data, bundle)] : []),
 		// Sample data while setting up the Zap: the latest QR codes, shaped like real events.
 		performList: async (z, bundle) =>
-			data(await z.request({ url: `${API_URL}/qr`, params: { limit: 3 } })).map((qr) => listFromQr(qr, bundle)),
+			data(await z.request({ url: `${QR_API_URL}/qr`, params: { limit: 3 } })).map((qr) => listFromQr(qr, bundle)),
 		sample,
 		outputFields: qrOutputFields,
 	},

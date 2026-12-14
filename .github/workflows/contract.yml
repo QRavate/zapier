@@ -1,7 +1,7 @@
 name: Contract test
 
-# Checks every week that the QRavate API still answers the calls this connector makes.
-# Needs the QRAVATE_API_KEY and QRAVATE_TEST_QR_ID secrets (dedicated test workspace); skipped without them.
+# Checks every week that the QRavate integrations API still documents the calls this connector makes
+# (public OpenAPI specification, no secret needed).
 on:
   schedule:
     - cron: '17 6 * * 1'
@@ -20,9 +20,6 @@ jobs:
         with:
           node-version: 'lts/*'
       - run: node scripts/contract-test.mjs
-        env:
-          QRAVATE_API_KEY: ${{ secrets.QRAVATE_API_KEY }}
-          QRAVATE_TEST_QR_ID: ${{ secrets.QRAVATE_TEST_QR_ID }}
       - name: Open an issue on failure
         if: failure() && github.event_name == 'schedule'
         env:
@@ -32,4 +29,4 @@ jobs:
           gh label create contract-test --color B60205 --force
           gh issue create --label contract-test \
             --title "Weekly contract test failed" \
-            --body "The QRavate API no longer answers a call this connector makes: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            --body "The QRavate API no longer documents a call this connector makes: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
