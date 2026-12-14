@@ -9,7 +9,7 @@ const { QR_API_URL, LINKS, data, sampleQr, qrOutputFields } = require('../lib');
 const hookTrigger = ({ key, noun, label, description, event, toItem, inputFields = [], sample, listFromQr }) => ({
 	key,
 	noun,
-	display: { label, description: `${description} Pro and Max plans ([pricing](${LINKS.pricing})).` },
+	display: { label, description: `${description} Essential, Pro and Max plans ([pricing](${LINKS.pricing})).` },
 	operation: {
 		type: 'hook',
 		inputFields,

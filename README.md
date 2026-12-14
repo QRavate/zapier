@@ -9,7 +9,7 @@ Built on the [Zapier Platform CLI](https://github.com/zapier/zapier-platform) an
 
 ## What you can do
 
-### QR codes (Pro and Max plans)
+### QR codes (Essential, Pro and Max plans)
 
 | Trigger | When it fires |
 |---|---|
@@ -28,7 +28,7 @@ These triggers are instant: they use QRavate webhooks, registered when the Zap i
 | Find QR Code | Finds a QR code by text in its name or destination (with Find or Create) |
 | Get QR Code Stats | Scans over a period: total, unique visitors, per day |
 
-### GS1 products and wine e-labels (every plan, Free included)
+### GS1 products and wine e-labels (actions on every plan, Free included; triggers from Essential)
 
 **Triggers**
 
@@ -59,7 +59,7 @@ These triggers poll QRavate every few minutes.
 
 ## Connecting your account
 
-Connect QRavate in Zapier and approve the access in QRavate: you choose the workspace. Zapier gets your QR codes (with a plan that includes the API) and the Products space (catalogue, GS1 links, e-labels, from the **Free** plan), never your settings, billing or team. Your plan's limits apply ([pricing](https://www.qravate.com/en/pricing)). You can remove the access at any time from **Integrations** in your QRavate account.
+Connect QRavate in Zapier and approve the access in QRavate: you choose the workspace. Zapier gets your QR codes (from the Essential plan) and the Products space (catalogue, GS1 links, e-labels, from the **Free** plan), never your settings, billing or team. Your plan's limits apply, including automated creations and updates per month: 200 on Free, 2,000 on Essential, 20,000 on Pro, unlimited on Max ([pricing](https://www.qravate.com/en/pricing)). You can remove the access at any time from **Integrations** in your QRavate account.
 
 ## Development
 

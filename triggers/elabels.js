@@ -9,10 +9,10 @@ const newElabel = {
 	noun: 'E-label',
 	display: {
 		label: 'New Wine E-label',
-		description: `Triggers when a wine e-label is created in QRavate, as a draft or published. [Wine e-labels](${LINKS.elabel}).`,
+		description: `Triggers when a wine e-label is created in QRavate, as a draft or published. Essential, Pro and Max plans. [Wine e-labels](${LINKS.elabel}).`,
 	},
 	operation: {
-		perform: (z) => list(z, { limit: 50 }),
+		perform: (z) => z.request({ url: `${API_URL}/triggers/elabels` }).then(data),
 		sample: sampleElabel,
 		outputFields: elabelOutputFields,
 	},
@@ -24,10 +24,10 @@ const elabelPublished = {
 	noun: 'E-label',
 	display: {
 		label: 'Wine E-label Published',
-		description: 'Triggers when a wine e-label is published, and again for each new version.',
+		description: 'Triggers when a wine e-label is published, and again for each new version. Essential, Pro and Max plans.',
 	},
 	operation: {
-		perform: async (z) => (await list(z, { status: 'published' })).map((e) => ({ ...e, id: `${e.id}-v${e.version}`, elabel_id: e.id })),
+		perform: async (z) => data(await z.request({ url: `${API_URL}/triggers/elabels-published` })).map((e) => ({ ...e, id: `${e.id}-v${e.version}`, elabel_id: e.id })),
 		sample: { ...sampleElabel, id: `${sampleElabel.id}-v1`, elabel_id: sampleElabel.id },
 		outputFields: [{ key: 'elabel_id', label: 'E-label ID' }, ...elabelOutputFields.filter((f) => f.key !== 'id')],
 	},

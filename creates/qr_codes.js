@@ -5,7 +5,7 @@ const { QR_API_URL, LINKS, data, qrCodeField, sampleQr, qrOutputFields } = requi
 const action = (key, label, description, inputFields, perform) => ({
 	key,
 	noun: 'QR Code',
-	display: { label, description: `${description} Pro and Max plans ([pricing](${LINKS.pricing})).` },
+	display: { label, description: `${description} Essential, Pro and Max plans ([pricing](${LINKS.pricing})).` },
 	operation: { inputFields, perform, sample: sampleQr, outputFields: qrOutputFields },
 });
 

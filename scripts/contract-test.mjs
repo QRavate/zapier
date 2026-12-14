@@ -22,6 +22,7 @@ const calls = [
 	['patch', '/elabels/{id}'],
 	['post', '/elabels/{id}/publish'],
 	['get', '/connection'],
+	['get', '/triggers/{name}'],
 ];
 for (const [method, path] of calls) {
 	const item = spec.paths[path];

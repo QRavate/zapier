@@ -91,13 +91,13 @@ test('Update and Publish Wine E-label target the chosen e-label', async () => {
 });
 
 test('New GS1 Product polls the latest products, deduplicated by GTIN', async () => {
-	api().get('/api/integrations/v1/products').query({ order: 'recent', limit: 50 }).reply(200, { data: [product], next_cursor: null });
+	api().get('/api/integrations/v1/triggers/products').reply(200, { data: [product] });
 	const [first] = await appTester(App.triggers.new_product.operation.perform, { authData });
 	assert.equal(first.id, product.gtin);
 });
 
 test('Wine E-label Published triggers once per version', async () => {
-	api().get('/api/integrations/v1/elabels').query({ limit: 100, status: 'published' }).reply(200, { data: [{ ...elabel, status: 'published', version: 2 }] });
+	api().get('/api/integrations/v1/triggers/elabels-published').reply(200, { data: [{ ...elabel, status: 'published', version: 2 }] });
 	const [first] = await appTester(App.triggers.elabel_published.operation.perform, { authData });
 	assert.equal(first.id, 'e_1-v2');
 	assert.equal(first.elabel_id, 'e_1');

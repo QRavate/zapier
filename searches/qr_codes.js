@@ -6,7 +6,7 @@ module.exports = {
 	find_qr_code: {
 		key: 'find_qr_code',
 		noun: 'QR Code',
-		display: { label: 'Find QR Code', description: `Finds a QR code by text in its name or destination. Pro and Max plans ([pricing](${LINKS.pricing})).` },
+		display: { label: 'Find QR Code', description: `Finds a QR code by text in its name or destination. Essential, Pro and Max plans ([pricing](${LINKS.pricing})).` },
 		operation: {
 			inputFields: [{ key: 'name', label: 'Name or Destination', required: true, helpText: 'Text found in the name or the destination URL.' }],
 			perform: async (z, bundle) =>
@@ -18,7 +18,7 @@ module.exports = {
 	get_qr_code_stats: {
 		key: 'get_qr_code_stats',
 		noun: 'Scan Stats',
-		display: { label: 'Get QR Code Stats', description: `Gets the scans of a QR code over a period (last 30 days by default). Pro and Max plans ([pricing](${LINKS.pricing})).` },
+		display: { label: 'Get QR Code Stats', description: `Gets the scans of a QR code over a period (last 30 days by default). Essential, Pro and Max plans ([pricing](${LINKS.pricing})).` },
 		operation: {
 			inputFields: [
 				qrCodeField(),
