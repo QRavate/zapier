@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const site = (process.env.QRAVATE_SITE_URL ?? 'https://www.qravate.com').replace(/\/$/, '');
-// QRAVATE_SPEC_FILE: check against a local copy of the specification (e.g. before a QRavate deployment).
+// QRAVATE_SPEC_FILE: check against a local copy of the specification.
 const spec = process.env.QRAVATE_SPEC_FILE
 	? JSON.parse(readFileSync(process.env.QRAVATE_SPEC_FILE, 'utf8'))
 	: await (await fetch(`${site}/en/docs/openapi.json`, { headers: { 'User-Agent': 'qravate-zapier-contract-test' } })).json();
@@ -31,7 +31,7 @@ for (const [method, path] of calls) {
 	assert.deepEqual(item[method].security, [{ shopOAuth: ['products:sync'] }], `${method.toUpperCase()} ${path}: scope changed`);
 	console.log(`ok - ${method.toUpperCase()} ${path}`);
 }
-// QR codes: REST API (/api/v1), same OAuth token (Pro and Max plans).
+// QR codes: REST API (/api/v1), same OAuth token (Essential, Pro and Max plans).
 for (const [method, path] of [['get', '/me'], ['get', '/qr'], ['post', '/qr'], ['get', '/qr/{id}'], ['patch', '/qr/{id}'], ['get', '/qr/{id}/stats'], ['post', '/webhooks'], ['delete', '/webhooks/{id}']]) {
 	assert.ok(spec.paths[path]?.[method] && !spec.paths[path].servers, `${method.toUpperCase()} ${path} is no longer documented on the REST API`);
 	console.log(`ok - ${method.toUpperCase()} /api/v1${path}`);

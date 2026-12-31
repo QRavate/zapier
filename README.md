@@ -69,20 +69,6 @@ npm test                       # unit tests with mocked API responses
 node scripts/contract-test.mjs # checks the calls against the public OpenAPI specification
 ```
 
-### OAuth client
-
-Zapier uses a confidential OAuth client registered once on QRavate, with Zapier's redirect URI (shown in the Zapier developer platform, under Authentication):
-
-```bash
-curl -s https://www.qravate.com/oauth/register -H 'Content-Type: application/json' -d '{
-  "client_name": "Zapier",
-  "redirect_uris": ["https://zapier.com/dashboard/auth/oauth/return/AppXXXXXXCLIAPI/"],
-  "token_endpoint_auth_method": "client_secret_post",
-  "grant_types": ["authorization_code", "refresh_token"]
-}'
-zapier env:set 0.2.0 CLIENT_ID=... CLIENT_SECRET=...
-```
-
 ### Releases
 
 Bump `version` in `package.json`, add a section to `CHANGELOG.md`, then push a tag with the same version (`git tag 0.2.0 && git push --tags`). The [deploy workflow](.github/workflows/deploy.yml) runs the tests and pushes the version to Zapier. Environment variables are per version: copy them with `zapier env:set` (or `zapier migrate`) for each new one.

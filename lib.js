@@ -1,9 +1,9 @@
 'use strict';
 
-/** QRavate site; the integrations API lives under it. Override for tests against a local or preprod instance. */
+/** QRavate site; the integrations API lives under it. */
 const SITE_URL = (process.env.QRAVATE_SITE_URL || 'https://www.qravate.com').replace(/\/$/, '');
 const API_URL = `${SITE_URL}/api/integrations/v1`;
-/** REST API for QR codes (Pro and Max plans), same OAuth token. */
+/** REST API for QR codes (Essential, Pro and Max plans), same OAuth token. */
 const QR_API_URL = `${SITE_URL}/api/v1`;
 
 /** Links to the QRavate site, shown in field help and descriptions. */
